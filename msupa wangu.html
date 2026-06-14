@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Msupa Wangu ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#ff4d6d,#ff85a2,#845ef7,#4dabf7);
+    background-size:400% 400%;
+    animation:gradient 12s ease infinite;
+    overflow:hidden;
+    padding:20px;
+}
+
+@keyframes gradient{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.card{
+    background:rgba(255,255,255,0.95);
+    width:100%;
+    max-width:750px;
+    border-radius:25px;
+    padding:35px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,0.25);
+    animation:fadeIn .8s;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(20px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+h1{
+    color:#d63384;
+    margin-bottom:15px;
+}
+
+p{
+    color:#444;
+    line-height:1.8;
+    font-size:18px;
+}
+
+button{
+    width:100%;
+    margin-top:12px;
+    border:none;
+    padding:15px;
+    border-radius:30px;
+    background:#ff4d6d;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.03);
+}
+
+.progress{
+    width:100%;
+    height:14px;
+    background:#ddd;
+    border-radius:20px;
+    margin-bottom:20px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#ff4d6d,#845ef7);
+    transition:0.5s;
+}
+
+.response{
+    margin-top:20px;
+    font-weight:bold;
+    color:#d63384;
+}
+
+.floating{
+    position:absolute;
+    font-size:24px;
+    animation:float 6s linear forwards;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120px);
+        opacity:0;
+    }
+}
+
+.small{
+    font-size:14px;
+    color:#777;
+    margin-bottom:10px;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div id="content"></div>
+</div>
+
+<script>
+
+const pages = [
+
+{
+title:"🚨 Attention Msupa Wangu 🚨",
+question:`
+This website was created exclusively for one very special person. ❤️<br><br>
+
+⚠️ Warning:<br>
+Proceeding may cause smiling, blushing, and feeling appreciated.<br><br>
+
+Are you ready to continue?
+`,
+answers:["😘 Of course","❤️ Absolutely","😌 Let's see what you've got"],
+response:"Good. The investigation may now begin. 😎"
+},
+
+{
+title:"😍 Identity Verification",
+question:`
+To continue, we must verify your identity.<br><br>
+
+Which of the following are you?
+`,
+answers:[
+"😌 Beautiful",
+"😍 Gorgeous",
+"👑 Absolutely breathtaking"
+],
+response:"Correct! The system confirms all answers are valid. 🎉❤️"
+},
+
+{
+title:"😂 Quick Survey",
+question:`
+How often do you randomly pop into my thoughts?
+`,
+answers:[
+"😇 Once a day",
+"😊 Several times a day",
+"😂 You're exposing me"
+],
+response:"Thank you for your honesty, Msupa Wangu. ❤️"
+},
+
+{
+title:"🌹 Important Situation",
+question:`
+Imagine I appeared at your door with flowers right now...
+What happens next?
+`,
+answers:[
+"😊 I'd smile",
+"🤗 I'd hug you",
+"🍫 I'd ask where my chocolate is"
+],
+response:"Fair enough. The chocolate question is completely reasonable. 😂❤️"
+},
+
+{
+title:"😏 Truth Time",
+question:`
+What is your most dangerous quality?
+`,
+answers:[
+"😊 My smile",
+"😍 My eyes",
+"❤️ My ability to make people miss me"
+],
+response:"The investigation confirms all three are extremely dangerous. 🚨😂"
+},
+
+{
+title:"🥺 The Honest Part",
+question:`
+Okay Msupa Wangu...<br><br>
+
+This part is serious for a moment.<br><br>
+
+I've been wondering whether I may have done something that upset you.<br><br>
+
+The truth is... I genuinely don't know.<br><br>
+
+If I have, it was never intentional.<br><br>
+
+You matter to me, and I'd always rather know than leave things unsaid.
+`,
+answers:[
+"❤️ That's sweet",
+"😊 I understand",
+"🥰 Continue"
+],
+response:"Thank you for hearing me out. ❤️"
+}
+
+];
+
+let currentPage = 0;
+
+function renderPage(){
+
+let page = pages[currentPage];
+
+document.getElementById("progressBar").style.width =
+((currentPage)/pages.length)*100 + "%";
+
+let html = `
+<div class="small">
+Question ${currentPage+1} of ${pages.length+1}
+</div>
+
+<h1>${page.title}</h1>
+
+<p>${page.question}</p>
+
+<div id="answers">
+`;
+
+page.answers.forEach((answer,index)=>{
+html += `<button onclick="chooseAnswer(${index})">${answer}</button>`;
+});
+
+html += `
+<div class="response" id="response"></div>
+`;
+
+document.getElementById("content").innerHTML = html;
+}
+
+function chooseAnswer(index){
+
+const responseDiv = document.getElementById("response");
+
+responseDiv.innerHTML = pages[currentPage].response;
+
+setTimeout(()=>{
+currentPage++;
+
+if(currentPage < pages.length){
+renderPage();
+}else{
+finalPage();
+}
+},2200);
+}
+
+function finalPage(){
+
+document.getElementById("progressBar").style.width = "100%";
+
+document.getElementById("content").innerHTML = `
+
+<h1>🌙 Final Results 🌙</h1>
+
+<p>
+
+Investigation Complete ✅<br><br>
+
+Results show that:<br><br>
+
+❤️ Msupa Wangu is beautiful.<br>
+❤️ Msupa Wangu is amazing.<br>
+❤️ Msupa Wangu has a dangerous smile.<br>
+❤️ Msupa Wangu knows how to stay on someone's mind.<br><br>
+
+And one more thing...<br><br>
+
+Whether I've been overthinking or not,
+I just wanted you to know that you mean a lot to me.<br><br>
+
+If I've ever done something that hurt you,
+I'd want to make it right.<br><br>
+
+If I haven't,
+then thank you for putting up with my overthinking. 😂❤️<br><br>
+
+Thank you for taking this little journey through my thoughts.<br><br>
+
+I hope this made you smile at least once. 😊<br><br>
+
+Sleep peacefully.<br>
+Dream sweetly.<br>
+Wake up smiling.<br><br>
+
+<b style="font-size:28px;color:#d63384;">
+Good Night, My Love ❤️🌙✨
+</b>
+
+</p>
+`;
+
+for(let i=0;i<80;i++){
+setTimeout(createHeart,i*120);
+}
+}
+
+function createHeart(){
+
+const items=["❤️","💖","💕","🌹","✨","💘"];
+
+const heart=document.createElement("div");
+heart.className="floating";
+heart.innerHTML=items[Math.floor(Math.random()*items.length)];
+
+heart.style.left=Math.random()*window.innerWidth+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+}
+
+renderPage();
+
+</script>
+
+</body>
+</html>
